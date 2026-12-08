@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - "rules.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "prod-api"
+    static_configs:
+      - targets: ["host.docker.internal:5000"]
+
+  - job_name: "uat-api"
+    static_configs:
+      - targets: ["host.docker.internal:5001"]
+
+  - job_name: "dev-api"
+    static_configs:
+      - targets: ["host.docker.internal:5002"]
+
+  - job_name: "test-api"
+    static_configs:
+      - targets: ["host.docker.internal:5002"]

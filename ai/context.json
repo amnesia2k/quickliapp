@@ -1,0 +1,15 @@
+{
+  "coding_style": {
+    "principles": [
+      "Readable code over complex logic",
+      "Avoid redundancy",
+      "Scalable architecture",
+      "Use TypeScript features effectively"
+    ],
+    "preferences": {
+      "indentation": 2,
+      "quotes": "double",
+      "semicolons": true
+    }
+  }
+}

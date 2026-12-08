@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Admin Invitation</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+      .container {
+        width: 400px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+      }
+      .code {
+        background: #f3f4f6;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+        color: #4f46e5;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Welcome to Quickli Admin</h2>
+      <p>Hello {{fullname}},</p>
+      <p>
+        You have been invited to join the
+        <strong>Quickli Admin Portal</strong> as a <strong>{{role}}</strong>.
+      </p>
+      <p>Please log in using your temporary credentials below:</p>
+      <div class="code">
+        Email: {{email}}<br />
+        Password: {{password}}
+      </div>
+      <p>
+        For security reasons, please log in and update your password
+        immediately.
+      </p>
+      <p>Best regards,<br />Quickli Team</p>
+    </div>
+  </body>
+</html>

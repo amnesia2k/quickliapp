@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Your Quickli Vendor Verification is Complete</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+      a {
+        color: #4f46e5;
+      }
+      .container {
+        width: 400px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Your Quickli vendor verification is complete</h2>
+      <p>Hello {{vendorName}},</p>
+      <p>Congratulations! Your business {{businessName}} has been successfully verified and is now live on Quickli.</p>
+      <p>
+        You can start receiving orders and grow your reach right away.<br />
+        Log in at <a href="{{loginLink}}" target="_blank" rel="noreferrer">{{loginLink}}</a> to manage your dashboard.
+      </p>
+      <p>Welcome aboard!</p>
+      <p>Warm regards,<br />The Quickli Team</p>
+    </div>
+  </body>
+</html>

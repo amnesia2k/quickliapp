@@ -1,0 +1,7 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  // "typescript.preferences.autoImportFileExcludePatterns": ["./src/api/v1"],
+  "eslint.validate": ["javascript", "typescript"]
+}

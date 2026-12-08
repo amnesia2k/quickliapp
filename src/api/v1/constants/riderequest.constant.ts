@@ -1,0 +1,1 @@
+const RIDE_REQUEST_TIMEOUT = 30;

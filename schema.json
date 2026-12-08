@@ -1,0 +1,83 @@
+{
+  "users": [
+    {
+      "fullname": "",
+      "email": "",
+      "password": "",
+      "phone": "",
+      "wallet": 0.0,
+      "verified": false,
+      "role": "user",
+      "online": false,
+      "home_location": {
+        "lat": 0.0,
+        "lng": 0.0,
+        "address": "",
+        "city": "",
+        "country": ""
+      },
+      "current_location": {
+        "lat": 0.0,
+        "lng": 0.0,
+        "address": "",
+        "city": "",
+        "country": ""
+      }
+    }
+  ],
+  "drivers": [
+    {
+      "fullname": "",
+      "email": "",
+      "password": "",
+      "phone": "",
+      "wallet": 0.0,
+      "verified": false,
+      "role": "user",
+      "online": false,
+      "home_location": {
+        "lat": 0.0,
+        "lng": 0.0,
+        "address": "",
+        "city": "",
+        "country": ""
+      },
+      "current_location": {
+        "lat": 0.0,
+        "lng": 0.0,
+        "address": "",
+        "city": "",
+        "country": ""
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "uid": "",
+
+      "status": "success",
+      "reference": "n1wj4tjvf2",
+      "amount": 20000,
+      "channel": "card",
+      "currency": "NGN",
+      "ip_address": "93.182.73.137",
+      "fees": 300,
+      "paid_at": "",
+      "metadata": {
+        "type": "",
+        "uid": ""
+      }
+    }
+  ],
+  "ratings": {
+    "rating": 5,
+    "review": null
+  },
+  "otps": {
+    "code": "",
+    "phone": "",
+    "retrys": 0,
+    "type": "",
+    "expires_at": ""
+  }
+}

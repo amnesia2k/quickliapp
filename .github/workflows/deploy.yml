@@ -1,0 +1,154 @@
+name: Deploy Application
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - dev-testing
+      - staging
+  # pull_request:
+  #   branches:
+  #     - main
+  #     - dev
+  #     - staging
+
+jobs:
+  # --- Build Stage: Compiles and prepares the build artifact ---
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest # Use the official Bun setup action
+
+      - name: Build Application with Bun
+        run: |
+          set -e
+          bun install
+          bun run build:prod
+          # The build step ensures all dependencies are present and the code compiles without errors.
+          rm -rf node_modules
+
+      - name: Archive Built Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-app
+          path: .
+
+  # --- Development Deployment Job ---
+  deploy-dev:
+    name: Deploy to Development 🛠️
+    needs: build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/dev-testing')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PM2_ENV: development
+      EC2_DESTINATION_DIR: ~/apps/dev.api.quickliapp.com
+      HOST_IP: ${{ vars.DEV_HOST_IP }} # Replace with actual IP/hostname
+      SSH_PRIVATE_KEY: ${{ secrets.DEV_SSH_PRIVATE_KEY }}
+      ENV_VARS: ${{ vars.DEV_ENV }}
+      APP_NAME: dev.api.quickliapp.com # Must match ecosystem.config.js
+    steps:
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: built-app
+          path: .
+
+      - name: Set up SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ env.SSH_PRIVATE_KEY }}
+
+      - name: Deploy to Development Server
+        run: |
+          set -x
+          ls -la
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "mkdir -p ${{ env.EC2_DESTINATION_DIR }}"
+          echo "${{ env.ENV_VARS }}" > .env
+          chmod +x ./scripts/pm2/build.sh
+          rsync -avz --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='test' ./ ${{ env.HOST_IP }}:${{ env.EC2_DESTINATION_DIR }}
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "cd ${{ env.EC2_DESTINATION_DIR }} && /bin/bash ./scripts/pm2/build.sh ${{ env.PM2_ENV }} ${{ env.APP_NAME }}"
+
+  # --- Staging Deployment Job ---
+  deploy-staging:
+    name: Deploy to Staging 🧪
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PM2_ENV: staging
+      EC2_DESTINATION_DIR: ~/apps/staging.api.quickliapp.com
+      HOST_IP: ${{ vars.DEV_HOST_IP }} # Replace with actual IP/hostname
+      SSH_PRIVATE_KEY: ${{ secrets.DEV_SSH_PRIVATE_KEY }} # should be this -> ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+      ENV_VARS: ${{ vars.STAGING_ENV }}
+      APP_NAME: staging.api.quickliapp.com # Must match ecosystem.config.js
+    steps:
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: built-app
+          path: .
+
+      - name: Set up SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ env.SSH_PRIVATE_KEY }}
+
+      - name: Deploy to Staging Server
+        run: |
+          set -x
+          ls -la
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "mkdir -p ${{ env.EC2_DESTINATION_DIR }}"
+          echo "${{ env.ENV_VARS }}" > .env
+          chmod +x ./scripts/pm2/build.sh
+          rsync -avz --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='test' ./ ${{ env.HOST_IP }}:${{ env.EC2_DESTINATION_DIR }}
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "cd ${{ env.EC2_DESTINATION_DIR }} && /bin/bash ./scripts/pm2/build.sh ${{ env.PM2_ENV }} ${{ env.APP_NAME }}"
+
+  # --- Production Deployment Job ---
+  deploy-prod:
+    name: Deploy to Production 🚀
+    needs: build
+    environment: production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PM2_ENV: production
+      EC2_DESTINATION_DIR: ~/apps/api.quickliapp.com
+      HOST_IP: ${{ vars.PROD_HOST_IP }} # ubuntu@<PROD_SERVER_IP> # Replace with actual IP/hostname
+      SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+      ENV_VARS: ${{ vars.PROD_ENV }}
+      APP_NAME: api.quickliapp.com # Must match ecosystem.config.js
+    steps:
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: built-app
+          path: .
+
+      - name: Set up SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ env.SSH_PRIVATE_KEY }}
+
+      - name: Deploy to Production Server
+        run: |
+          set -x
+          ls -la
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "mkdir -p ${{ env.EC2_DESTINATION_DIR }}"
+          echo "${{ env.ENV_VARS }}" > .env
+          chmod +x ./scripts/pm2/build.sh
+          rsync -avz --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='test' ./ ${{ env.HOST_IP }}:${{ env.EC2_DESTINATION_DIR }}
+          ssh -o StrictHostKeyChecking=no ${{ env.HOST_IP }} "cd ${{ env.EC2_DESTINATION_DIR }} && /bin/bash ./scripts/pm2/build.sh ${{ env.PM2_ENV }} ${{ env.APP_NAME }}"
+
+# End of workflow
+

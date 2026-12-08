@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Reset Password</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+      a {
+        color: #4f46e5;
+      }
+      .container {
+        width: 400px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Reset your password</h2>
+      <p>Hello %EMAIL%,</p>
+      <p>We've received a request to reset your password. Click the link below to reset it:</p>
+      <p><a href="%LINK%" target="_blank" rel="noreferrer">%LINK%</a></p>
+      <p>If the link doesn't work, copy and paste it into your browser's address bar.</p>
+      <p>If you didn't request this password reset, please ignore this email.</p>
+      <p>Best regards,<br />Quickli App Team</p>
+    </div>
+  </body>
+</html>

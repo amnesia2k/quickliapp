@@ -1,0 +1,25 @@
+node_modules/
+dist/
+
+.env
+*.pem
+# this is on my local computer...
+.env.Example
+
+bun.lockb
+package-lock.json
+
+hidden/
+.eslintcache
+
+admin-dev.config.json
+# admin.config.json
+
+
+.env
+.yarn/install-state.gz
+*.txt
+# bun.lock
+# yarn.lock
+# Sentry Config File
+.sentryclirc

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>New Order Alert on Quickli</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+      a {
+        color: #4f46e5;
+      }
+      .container {
+        width: 400px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>New order alert</h2>
+      <p>Hello {{vendorName}},</p>
+      <p>Great news! You just received a new order from {{customerName}}.</p>
+      <p>
+        Order ID: {{orderNumber}}<br />
+        Delivery Location: {{customerAddress}}<br />
+        Total Value: {{amount}}
+      </p>
+      <p>Please confirm and start preparing the order immediately. Timely service keeps your customers happy and boosts your ratings.</p>
+      <p>Quickli — growing your business, one order at a time.</p>
+    </div>
+  </body>
+</html>

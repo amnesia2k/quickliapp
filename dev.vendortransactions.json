@@ -1,0 +1,319 @@
+[
+  {
+    "_id": {
+      "$oid": "69e8d9112c01d60e94e32149"
+    },
+    "ownerId": {
+      "$oid": "69e78b2828e1a72a04e57a1b"
+    },
+    "userTransactionType": "onboarding_fee",
+    "transactionType": "debit",
+    "amount": 1500,
+    "netAmount": 1500,
+    "currency": "NGN",
+    "balance": 10536,
+    "status": "successful",
+    "paymentMethod": "wallet",
+    "description": "onboarding fee",
+    "createdAt": {
+      "$date": "2026-04-22T14:20:01.699Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T14:20:01.699Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e8d7b48a2393c1115634f5"
+    },
+    "ownerId": {
+      "$oid": "69e78b2828e1a72a04e57a1b"
+    },
+    "userTransactionType": "referral",
+    "transactionType": "credit",
+    "amount": 500,
+    "netAmount": 500,
+    "currency": "NGN",
+    "balanceBefore": 0,
+    "balance": 500,
+    "provider": "quickli",
+    "reference": "4c8af84f-697a-46bb-ac8e-c0459c238540",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "paymentMethod": "wallet",
+    "description": "Referral Reward",
+    "referralId": {
+      "$oid": "69e8d6ff8a2393c11156329e"
+    },
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-22T14:14:12.435Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T14:14:12.435Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e8d7b38a2393c11156348c"
+    },
+    "ownerId": {
+      "$oid": "69e78b2828e1a72a04e57a1b"
+    },
+    "userTransactionType": "order_payment",
+    "transactionType": "credit",
+    "amount": 6536,
+    "netAmount": 6536,
+    "currency": "NGN",
+    "balanceBefore": 0,
+    "provider": "quickli",
+    "reference": "506caa13-41d4-454b-a3cc-0ea2849e3d5d",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "paymentMethod": "wallet",
+    "orderId": {
+      "$oid": "69e8d7508a2393c11156332d"
+    },
+    "description": "Order Payout",
+    "commission": {
+      "commissionType": "percentage",
+      "value": 18,
+      "amount": 1548
+    },
+    "vatOnCommission": 0,
+    "commissionWht": 87.62,
+    "serviceFee": 516,
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-22T14:14:11.484Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T14:20:00.645Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e840bbfe1cbaa4c875132c"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "onboarding_fee",
+    "transactionType": "debit",
+    "amount": 1500,
+    "netAmount": 1500,
+    "currency": "NGN",
+    "balance": 36540,
+    "status": "successful",
+    "paymentMethod": "wallet",
+    "description": "onboarding fee",
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-22T03:30:03.055Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T03:30:03.055Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e7d76992853ba06f61cdd5"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "order_payment",
+    "transactionType": "credit",
+    "amount": 9120,
+    "netAmount": 9120,
+    "currency": "NGN",
+    "balanceBefore": 28920,
+    "provider": "quickli",
+    "reference": "68acb1e6-6258-4ad3-9268-a1be177108ad",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "paymentMethod": "wallet",
+    "orderId": {
+      "$oid": "69e7d60792853ba06f61c751"
+    },
+    "description": "Order Payout",
+    "commission": {
+      "commissionType": "percentage",
+      "value": 18,
+      "amount": 2160
+    },
+    "vatOnCommission": 0,
+    "commissionWht": 122.26,
+    "serviceFee": 720,
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-21T20:00:41.566Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T03:30:01.354Z"
+    },
+    "__v": 0,
+    "balance": 38040
+  },
+  {
+    "_id": {
+      "$oid": "69e7d741a58c99b3e324a7f4"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "onboarding_fee",
+    "transactionType": "debit",
+    "amount": 1500,
+    "netAmount": 1500,
+    "currency": "NGN",
+    "balance": 28920,
+    "status": "successful",
+    "paymentMethod": "wallet",
+    "description": "onboarding fee",
+    "createdAt": {
+      "$date": "2026-04-21T20:00:01.694Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-21T20:00:01.694Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e7d741a58c99b3e324a7f2"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "onboarding_fee",
+    "transactionType": "debit",
+    "amount": 1500,
+    "netAmount": 1500,
+    "currency": "NGN",
+    "balance": 30420,
+    "status": "successful",
+    "paymentMethod": "wallet",
+    "description": "onboarding fee",
+    "createdAt": {
+      "$date": "2026-04-21T20:00:01.646Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-21T20:00:01.646Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e7cf8828e1a72a04e5868d"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "order_payment",
+    "transactionType": "credit",
+    "amount": 13680,
+    "netAmount": 13680,
+    "currency": "NGN",
+    "balanceBefore": 0,
+    "provider": "quickli",
+    "reference": "5d039bcc-97bf-4075-8006-5f659db76bbc",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "paymentMethod": "wallet",
+    "orderId": {
+      "$oid": "69e7cf5492853ba06f61c24d"
+    },
+    "description": "Order Payout",
+    "commission": {
+      "commissionType": "percentage",
+      "value": 18,
+      "amount": 3240
+    },
+    "vatOnCommission": 0,
+    "commissionWht": 183.39,
+    "serviceFee": 1080,
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-21T19:27:04.619Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-21T20:00:00.606Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e7ccc028e1a72a04e580d3"
+    },
+    "ownerId": {
+      "$oid": "69e7cae028e1a72a04e57c5b"
+    },
+    "userTransactionType": "order_payment",
+    "transactionType": "credit",
+    "amount": 18240,
+    "netAmount": 18240,
+    "currency": "NGN",
+    "balanceBefore": 0,
+    "provider": "quickli",
+    "reference": "593b1a97-8c13-4da5-a6ec-25af2d721fb9",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "paymentMethod": "wallet",
+    "orderId": {
+      "$oid": "69e7cc8c92853ba06f61bd08"
+    },
+    "description": "Order Payout",
+    "commission": {
+      "commissionType": "percentage",
+      "value": 18,
+      "amount": 4320
+    },
+    "vatOnCommission": 0,
+    "commissionWht": 244.52,
+    "serviceFee": 1440,
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-21T19:15:12.207Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-21T20:00:00.610Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "69e7cae128e1a72a04e57c83"
+    },
+    "ownerId": {
+      "$oid": "69e78b2828e1a72a04e57a1b"
+    },
+    "userTransactionType": "referral",
+    "transactionType": "credit",
+    "amount": 5000,
+    "netAmount": 5000,
+    "currency": "NGN",
+    "balanceBefore": 0,
+    "balance": 5500,
+    "provider": "quickli",
+    "reference": "71aafd25-e2c5-4078-a515-b600e3e9f2de",
+    "status": "successful",
+    "paymentChannel": "wallet",
+    "description": "Referral reward",
+    "referralId": {
+      "$oid": "69e7cadf28e1a72a04e57c52"
+    },
+    "withheld": false,
+    "createdAt": {
+      "$date": "2026-04-21T19:07:13.233Z"
+    },
+    "updatedAt": {
+      "$date": "2026-04-22T14:14:12.845Z"
+    },
+    "__v": 0
+  }
+]
