@@ -13,7 +13,7 @@ hidden/
 .eslintcache
 
 admin-dev.config.json
-# admin.config.json
+admin.config.json
 
 
 .env
